@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aqua Book — Timeline River · beta-07</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FBFAF6;color:#06333B}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:248px 1fr 320px;min-height:100vh}
+/* rail */
+.rail{background:linear-gradient(180deg,#06333B,#0A5563);color:#FBFAF6;padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:11px;align-items:center}.logo b{font-family:Fraunces,serif;font-size:23px}.logo small{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#9FE8DC;font-weight:800}
+.lbl{margin:24px 0 8px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9FE8DC;font-weight:800}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff14;color:#fff}select option{color:#06333B}
+.proj button{display:block;width:100%;text-align:left;border:1px solid #ffffff22;background:transparent;color:#DFF7F2;border-radius:12px;padding:10px 12px;margin:7px 0;font-weight:700}
+.proj button.on{background:#14B8A6;color:#06333B;border-color:#14B8A6}.proj small{display:block;font-weight:600;opacity:.75;font-size:11px}
+.filter button{display:flex;justify-content:space-between;width:100%;border:0;background:transparent;color:#E8F6F3;padding:9px 10px;border-radius:10px;font-weight:600;font-size:13.5px}
+.filter button.on{background:#ffffff1C}.filter .n{background:#14B8A6;color:#06333B;border-radius:999px;padding:0 8px;font-weight:800;font-size:11px}
+.railfoot{margin-top:26px;font-size:11.5px;line-height:1.65;color:#BFE9E2;border-top:1px solid #ffffff22;padding-top:14px}
+/* river */
+main{padding:30px 34px 60px;background:radial-gradient(800px 320px at 60% -80px,#14B8A626,transparent)}
+.crumb{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#0A9B8A}
+h1{font-family:Fraunces,serif;font-size:44px;line-height:1.02;margin:10px 0 8px;max-width:560px}
+.lede{color:#4A686F;line-height:1.65;max-width:560px}
+.river{position:relative;margin:34px 0 0 118px;max-width:680px}
+.river:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(180deg,#14B8A6,#0A5563);opacity:.55}
+.river:after{content:"";position:absolute;left:-7px;top:0;width:18px;height:18px;border-radius:50%;background:#14B8A6;box-shadow:0 0 0 6px #14B8A633;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{top:calc(100% - 18px)}}
+.day{position:relative;margin:26px 0 6px -118px;font-family:Fraunces,serif;font-size:19px;color:#0A5563}
+.ev{position:relative;margin:14px 0 14px 34px;background:#fff;border:1px solid #06333B14;border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px #06333B0D;cursor:pointer}
+.ev:before{content:"";position:absolute;left:-42px;top:22px;width:13px;height:13px;border-radius:50%;background:#FBFAF6;border:3.5px solid #14B8A6}
+.ev.sel{outline:2px solid #14B8A6}.ev:hover{transform:translateX(2px)}
+.ev time{position:absolute;left:-152px;top:18px;width:96px;text-align:right;font-size:11.5px;font-weight:800;color:#7A9298}
+.kind{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#0A9B8A}
+.ev h3{font-family:Fraunces,serif;font-size:20px;margin:5px 0 6px}.ev p{font-size:13.5px;line-height:1.6;color:#4A686F;margin:0}
+.route{font-family:ui-monospace,monospace;font-size:11px;color:#0A5563;font-weight:700}
+.detail{display:none;margin-top:12px;border-top:1px dashed #06333B22;padding-top:12px}.ev.sel .detail{display:block}
+.sync{background:#14B8A61F;border-bottom:2px solid #14B8A6;border-radius:4px;padding:0 3px;font-weight:700;color:#06333B}
+.tag{display:inline-block;background:#06333B;color:#FBFAF6;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;margin:2px}
+/* side */
+aside{border-left:1px solid #06333B14;background:#F4F8F6;padding:24px 20px;height:100vh;position:sticky;top:0;overflow:auto}
+aside h3{font-family:Fraunces,serif;font-size:21px;margin:3px 0}.sub{font-size:12px;color:#6B858C;line-height:1.55}
+.sec{margin-top:26px}.sec>h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#0A5563;margin:0 0 10px}
+.artifact{border:1px solid #06333B1A;border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+.artifact label{font-family:ui-monospace,monospace;font-weight:800;color:#0A9B8A}
+.artifact textarea{width:100%;border:0;resize:vertical;min-height:42px;line-height:1.45;background:transparent;outline:none;margin-top:5px;color:#24484F}
+.artifact footer{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#7A9298}
+.save{border:0;background:#06333B;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:12px}
+.prop{border:1px solid #14B8A655;background:linear-gradient(180deg,#EFFFFB,#fff);border-radius:16px;padding:14px;margin:10px 0}
+.who{font-size:10px;font-weight:800;color:#0A9B8A;letter-spacing:.1em;text-transform:uppercase}
+.prop b{font-family:Fraunces,serif;font-size:16.5px}.prop p{font-size:12.5px;line-height:1.55;color:#4A686F}
+.actions{display:flex;gap:8px}.approve{flex:1;border:0;background:#14B8A6;color:#06333B;font-weight:800;border-radius:999px;padding:9px}.reject{flex:1;border:1px solid #06333B33;background:#fff;border-radius:999px;padding:9px;font-weight:700}
+.empty{font-size:13px;color:#7A9298;border:1px dashed #06333B2A;border-radius:14px;padding:14px;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#06333B;color:#FBFAF6;padding:12px 18px;border-radius:999px;font-weight:700;font-size:13px;transition:.35s;box-shadow:0 14px 30px #0004;z-index:9}#toast.show{transform:translate(-50%,0)}
+@media(max-width:1120px){.app{grid-template-columns:220px 1fr}aside{grid-column:1/-1;height:auto;position:static}}
+@media(max-width:700px){.app{grid-template-columns:1fr}.rail{height:auto;position:static}.river{margin-left:16px}.day{margin-left:0}.ev time{position:static;text-align:left;width:auto}}
+</style></head><body>
+<div class="app">
+ <aside class="rail">
+  <div class="logo"><svg width="42" height="42" viewBox="0 0 48 48" aria-label="Aqua Book logo"><path d="M24 12C20 8 13 7 6 9v27c7-2 14-1 18 3 4-4 11-5 18-3V9c-7-2-14-1-18 3Z" fill="none" stroke="#FBFAF6" stroke-width="2.5"/><path d="M24 12v27" stroke="#14B8A6" stroke-width="2.5"/><path d="M24 4c3 4 5 6.5 5 9a5 5 0 1 1-10 0c0-2.5 2-5 5-9Z" fill="#14B8A6"/></svg>
+  <div><b>Aqua Book</b><small>Timeline river</small></div></div>
+  <div class="lbl">Organization</div>
+  <select onchange="setOrg(this.value)"><option>Workstation</option><option>Harbor Labs</option><option>Northwind Studio</option></select>
+  <div class="lbl">Projects</div><div class="proj" id="projCol"></div>
+  <div class="lbl">Filter the current</div><div class="filter" id="filters"></div>
+  <div class="railfoot">The book is a river: sheets are added downstream, never overwritten upstream. History you can read.</div>
+ </aside>
+
+ <main>
+  <div class="crumb" id="crumb"></div><h1 id="headline"></h1>
+  <p class="lede">Every sheet, sync and approval in chronological order. Click any event to open it in place — the current keeps flowing around it.</p>
+  <div class="river" id="river"></div>
+ </main>
+
+ <aside>
+  <div class="who">Source springs</div><h3>$ Synced artifacts</h3>
+  <p class="sub">Edit at the source; every event downstream that quotes it updates instantly.</p>
+  <div id="artifacts"></div>
+  <section class="sec"><h4>⏳ Waiting for you · <span id="propCount"></span></h4><div id="props"></div></section>
+ </aside>
+</div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const sync={pitch:"one living book for the whole project",audience:"small product teams",pricing:"$18 / editor / month"};
+let org="Workstation", project="Aqua Book", filter="all", sel=null;
+const projects=[["Aqua Book","the book itself"],["Marina Launch","go-to-market"],["Atlas CRM","client project"]];
+let events=[
+ {id:1,day:"Today",time:"09:41",kind:"approval",title:"Launch checklist approved",body:"Wally's sheet entered Operations. Owner and channel on every row.",route:"ops/launch",detail:"Approved by you · 9 rows · first deadline Friday."},
+ {id:2,day:"Today",time:"08:15",kind:"sync",title:"$pitch rewritten at the source",body:"Now reads: <span class='sync' data-sync='pitch'></span> — propagated to deck, site and book.",route:"@variables/pitch",detail:"One edit, <b data-count='pitch'></b> live places on this page alone."},
+ {id:3,day:"Today",time:"07:02",kind:"sheet",title:"New sheet: Agent protocol",body:"Locate by route → edit the node → instantiate the template.",route:"product/agents",detail:"Written by Wally, reviewed by Mara."},
+ {id:4,day:"Yesterday",time:"17:48",kind:"sheet",title:"Pricing sheet updated",body:"Founding rate set to <span class='sync' data-sync='pricing'></span> for <span class='sync' data-sync='audience'></span>.",route:"market/pricing",detail:"Both lines are synced artifacts — edit them on the right."},
+ {id:5,day:"Yesterday",time:"11:20",kind:"approval",title:"Beachhead chapter approved",body:"Studios of 5–30 first; agencies later. Rationale pinned in the margin.",route:"market/beachhead",detail:"Decision recorded with its reasoning, not just its result."},
+ {id:6,day:"Monday",time:"10:05",kind:"sync",title:"$audience defined",body:"The book now speaks to <span class='sync' data-sync='audience'></span> everywhere, in one voice.",route:"@variables/audience",detail:"Sharpen it any time — history keeps the old wording here."},
+ {id:7,day:"Monday",time:"09:00",kind:"sheet",title:"Book created from template",body:"Eight pillars, meta-pages @philosophy and @resources, first spread open.",route:"project/root",detail:"Template: “Product launch” · instantiated by you."}];
+let props=[
+ {id:1,who:"Wally proposes",title:"Sheet: “Weekly digest”",body:"Every Monday, a summary sheet of what entered the book.",ev:{kind:"sheet",title:"Weekly digest sheet created",body:"Monday summary of approved changes, for the whole org.",route:"ops/digest",detail:"Approved just now — first digest next Monday."}},
+ {id:2,who:"Scout proposes",title:"Raise founding price",body:"Set $pricing to “$24 / editor / month” at the source.",syncKey:"pricing",syncVal:"$24 / editor / month"},
+ {id:3,who:"Wally proposes",title:"Retro sheet for December",body:"What the river carried this month, in one readable sheet.",ev:{kind:"sheet",title:"December retro sheet",body:"A readable summary of the month's current.",route:"ops/retro-dec",detail:"Approved just now."}}];
+const kinds=[["all","Everything"],["sheet","Sheets"],["sync","Syncs"],["approval","Approvals"]];
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function paintSync(){$$("[data-sync]").forEach(el=>el.textContent=sync[el.dataset.sync]);
+ $$("[data-count]").forEach(el=>el.textContent=$$('[data-sync="'+el.dataset.count+'"]').length)}
+function renderProjects(){$("#projCol").innerHTML=projects.map(p=>`<button class="${p[0]===project?'on':''}" onclick="setProject('${p[0]}')">${p[0]}<small>${p[1]}</small></button>`).join("")}
+function setProject(p){project=p;renderProjects();renderHead();toast("River: "+p)}
+function setOrg(o){org=o;renderHead();toast("Organization: "+o)}
+function renderHead(){$("#crumb").textContent=org+"  /  "+project+"  /  Timeline";
+ $("#headline").textContent="The current of "+project}
+function renderFilters(){$("#filters").innerHTML=kinds.map(k=>{
+ const n=k[0]==="all"?events.length:events.filter(e=>e.kind===k[0]).length;
+ return `<button class="${filter===k[0]?'on':''}" onclick="setFilter('${k[0]}')">${k[1]}<span class="n">${n}</span></button>`}).join("")}
+function setFilter(f){filter=f;renderFilters();renderRiver()}
+function renderRiver(){
+ let lastDay="",html="";
+ events.filter(e=>filter==="all"||e.kind===filter).forEach(e=>{
+  if(e.day!==lastDay){html+=`<div class="day">${e.day}</div>`;lastDay=e.day}
+  html+=`<article class="ev ${e.id===sel?'sel':''}" onclick="toggle(${e.id})"><time>${e.time}</time>
+   <div class="kind">${e.kind} · <span class="route">${e.route}</span></div><h3>${e.title}</h3><p>${e.body}</p>
+   <div class="detail"><p>${e.detail}</p><span class="tag">${project}</span><span class="tag">${e.kind}</span></div></article>`});
+ $("#river").innerHTML=html||'<p class="lede" style="margin-left:34px">Nothing in this stretch of river.</p>';
+ paintSync();
+}
+function toggle(id){sel=sel===id?null:id;renderRiver()}
+function renderArtifacts(){$("#artifacts").innerHTML=Object.keys(sync).map(k=>`<div class="artifact">
+ <label>$${k}</label><textarea id="art-${k}">${sync[k]}</textarea>
+ <footer><span>${$$('[data-sync="'+k+'"]').length} live quote(s) downstream</span>
+ <button class="save" onclick="saveSync('${k}')">Sync</button></footer></div>`).join("")}
+function saveSync(k){const v=$("#art-"+k).value.trim();if(!v)return;sync[k]=v;paintSync();renderArtifacts();
+ toast("$"+k+" flowed downstream ✓")}
+function renderProps(){$("#propCount").textContent=props.length;
+ $("#props").innerHTML=props.length?props.map(p=>`<div class="prop"><div class="who">${p.who}</div>
+ <b>${p.title}</b><p>${p.body}</p><div class="actions">
+ <button class="approve" onclick="decide(${p.id},true)">Approve</button>
+ <button class="reject" onclick="decide(${p.id},false)">Reject</button></div></div>`).join("")
+ :`<div class="empty">The river runs clear. Nothing waiting. 🌊</div>`}
+function decide(id,ok){const p=props.find(x=>x.id===id);props=props.filter(x=>x.id!==id);
+ if(ok&&p.ev){events.unshift({id:Date.now(),day:"Today",time:"now",...p.ev});filter="all";renderFilters();renderRiver();toast("Approved — entered the river ✓")}
+ else if(ok&&p.syncKey){sync[p.syncKey]=p.syncVal;renderArtifacts();paintSync();toast("Approved — $"+p.syncKey+" updated at the source ✓")}
+ else toast(ok?"Approved ✓":"Rejected — carried away");
+ renderProps()}
+renderProjects();renderHead();renderFilters();renderRiver();renderArtifacts();renderProps();
+</script></body></html>
